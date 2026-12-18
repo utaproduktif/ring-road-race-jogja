@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ring Road Race Yogyakarta — 3D PBR Arcade Racer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="load-sub">YOGYAKARTA · 5.76 KM FULL LOOP</div>
+    <div class="load-title">RING ROAD RACE</div>
+    <div class="load-track"><div id="loading-bar"></div></div>
+  </div>
+
+  <!-- Screen 1: Live 3D Home Screen -->
+  <section id="screen-home">
+    <div>
+      <div class="home-kicker">THREE.JS REAL 3D PBR · FULL 360° LOOP</div>
+      <h1 class="home-title">RING ROAD<br/>RACE</h1>
+      <div class="home-sub">YOGYAKARTA</div>
+      <div id="home-challenge" class="hidden"></div>
+    </div>
+    <div class="home-actions">
+      <button id="btn-start" class="btn-primary">START →</button>
+      <button id="btn-demo" class="btn-ghost">▶ WATCH DEMO</button>
+    </div>
+  </section>
+
+  <!-- Screen 2: Live 3D Rotating Vehicle Garage -->
+  <section id="screen-garage" class="hidden">
+    <div class="garage-top">
+      <div>
+        <div id="g-veh-name" class="garage-veh-title">Honda Jazz RS</div>
+        <div class="garage-veh-meta">
+          <span id="g-veh-tag">BALANCED</span>
+          <span>·</span>
+          <span id="g-veh-speed">TOP 195 KM/H</span>
+        </div>
+      </div>
+      <div class="garage-top-btns">
+        <button id="btn-top5" class="btn-ghost">🏆 TOP 5</button>
+        <button id="btn-back-home" class="btn-ghost">← HOME</button>
+      </div>
+    </div>
+
+    <div class="garage-dock">
+      <div id="veh-grid"></div>
+      <div class="garage-bar">
+        <div class="garage-left">
+          <input id="driver-name" type="text" maxlength="14" value="HANIF" placeholder="DRIVER NAME" aria-label="Driver Name" />
+          <div class="seg-toggle">
+            <button id="btn-day" class="seg-btn active">☀ GOLDEN DAY</button>
+            <button id="btn-night" class="seg-btn">🌧 MIDNIGHT RAIN</button>
+          </div>
+        </div>
+        <button id="btn-race-now" class="btn-primary">RACE NOW →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ultra-Clean Forza-Style HUD (ZERO heavy boxes!) -->
+  <section id="hud" class="hidden">
+    <div id="speed-lines"></div>
+    <div class="hud-tl">
+      <div id="hud-score">0</div>
+      <div id="hud-meta">LAP 1 · 0.0 KM · JOMBOR FLYOVER</div>
+      <div class="hud-loop-track"><div id="hud-loop-fill"></div></div>
+    </div>
+
+    <div id="hud-alert" class="hud-alert"></div>
+
+    <div class="hud-tr">
+      <button id="hud-btn-weather" class="hud-icon-btn" title="Toggle Day / Rain">☀</button>
+      <button id="hud-btn-cam" class="hud-icon-btn" title="Switch Camera">📷</button>
+      <button id="hud-btn-menu" class="hud-icon-btn" title="Garage / Menu">☰</button>
+    </div>
+
+    <div class="hud-br">
+      <div class="speed-row">
+        <span id="hud-speed">0</span>
+        <span class="speed-unit">KM/H</span>
+      </div>
+      <div class="hud-bars">
+        <div class="bar-wrap">
+          <span class="bar-lbl">BODY</span>
+          <div class="bar-track"><div id="bar-integrity"></div></div>
+        </div>
+        <div class="bar-wrap">
+          <span class="bar-lbl">NITRO</span>
+          <div class="bar-track"><div id="bar-nitro"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls">
+      <div class="touch-pad-l">
+        <button id="touch-left" class="t-btn">◀</button>
+        <button id="touch-right" class="t-btn">▶</button>
+      </div>
+      <div class="touch-pad-r">
+        <button id="touch-brake" class="t-btn t-brake">BRAKE</button>
+        <button id="touch-nitro" class="t-btn t-nitro">NITRO</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Over + Viral Share Suite -->
+  <section id="screen-gameover" class="hidden">
+    <div class="go-card">
+      <div class="go-kicker">RUN COMPLETE · RING ROAD YOGYAKARTA</div>
+      <div id="go-score">0</div>
+      <div id="go-sub">HANIF · HONDA JAZZ RS</div>
+      <img id="go-snap" alt="Crash Snapshot" class="hidden" />
+      <div id="go-stats"></div>
+      <div class="go-btns">
+        <button id="btn-story-card" class="btn-ghost">📸 SHARE STORY CARD</button>
+        <button id="btn-challenge" class="btn-ghost">🔥 CHALLENGE A FRIEND</button>
+        <button id="btn-play-again" class="btn-primary">PLAY AGAIN</button>
+        <button id="btn-go-garage" class="btn-ghost">GARAGE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top 5 Leaderboard Modal -->
+  <div id="modal-lb" class="hidden">
+    <div class="lb-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>🏆 RING ROAD TOP 5</strong>
+        <button id="btn-lb-close" class="hud-icon-btn">✕</button>
+      </div>
+      <div id="lb-list"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

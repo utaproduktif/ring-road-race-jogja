@@ -1,0 +1,255 @@
+/* Ring Road Race Yogyakarta — Ultra-Clean Forza-Style UI (ZERO heavy HUD boxes!) */
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #070a12; color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  touch-action: none;
+}
+
+#game-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+}
+
+.hidden { display: none !important; }
+
+/* Loading Overlay */
+#loading-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  background: radial-gradient(circle at 50% 45%, #15213a 0%, #070a12 85%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  transition: opacity 0.4s ease;
+}
+#loading-overlay.fade-out { opacity: 0; pointer-events: none; }
+.load-title { font-size: clamp(26px, 5vw, 44px); font-weight: 900; letter-spacing: 0.12em; }
+.load-sub { font-size: 13px; letter-spacing: 0.28em; color: #f5b82e; font-weight: 700; }
+.load-track { width: 240px; height: 4px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
+#loading-bar { width: 8%; height: 100%; background: #f5b82e; transition: width 0.25s ease; }
+
+/* === SCREEN 1: LIVE 3D HOME SCREEN === */
+#screen-home {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  padding: clamp(24px, 5vw, 56px);
+  background: linear-gradient(95deg, rgba(6,10,18,0.72) 0%, rgba(6,10,18,0.28) 50%, rgba(6,10,18,0.05) 100%);
+}
+.home-kicker {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.34em; color: #f5b82e;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.65);
+}
+.home-title {
+  font-size: clamp(44px, 8vw, 88px); font-weight: 900; line-height: 0.94; letter-spacing: -0.02em;
+  margin-top: 10px; text-shadow: 0 6px 28px rgba(0,0,0,0.7);
+}
+.home-sub {
+  font-size: clamp(14px, 2vw, 18px); letter-spacing: 0.26em; font-weight: 700;
+  color: rgba(255,255,255,0.82); margin-top: 10px;
+}
+#home-challenge {
+  margin-top: 18px; padding: 8px 16px; border-radius: 99px;
+  background: rgba(245,184,46,0.2); border: 1px solid #f5b82e; color: #ffe08a;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.08em;
+}
+.home-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+.btn-primary {
+  background: #f5b82e; color: #090d16; border: none; border-radius: 10px;
+  padding: 15px 34px; font-size: 15px; font-weight: 900; letter-spacing: 0.14em;
+  cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+  box-shadow: 0 8px 26px rgba(245,184,46,0.34);
+}
+.btn-primary:hover { background: #ffc94a; transform: translateY(-1px); }
+.btn-ghost {
+  background: rgba(12,18,30,0.52); color: #fff; border: 1px solid rgba(255,255,255,0.24);
+  backdrop-filter: blur(10px); border-radius: 10px;
+  padding: 15px 24px; font-size: 13px; font-weight: 800; letter-spacing: 0.14em;
+  cursor: pointer; transition: background 0.15s ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.16); }
+
+/* === SCREEN 2: LIVE 3D GARAGE TURNTABLE === */
+#screen-garage {
+  position: fixed; inset: 0; z-index: 35;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(18px, 3.2vw, 34px);
+  pointer-events: none;
+}
+#screen-garage > * { pointer-events: auto; }
+.garage-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+}
+.garage-veh-title {
+  font-size: clamp(28px, 4.4vw, 48px); font-weight: 900; letter-spacing: -0.01em;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.75);
+}
+.garage-veh-meta {
+  display: flex; gap: 12px; align-items: center; margin-top: 6px;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.18em; color: #f5b82e;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.garage-top-btns { display: flex; gap: 10px; }
+
+.garage-dock {
+  display: flex; flex-direction: column; gap: 12px; max-width: 980px; width: 100%; margin: 0 auto;
+  background: linear-gradient(180deg, rgba(10,14,24,0.62) 0%, rgba(8,12,20,0.82) 100%);
+  backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px; padding: 16px;
+}
+#veh-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+}
+.veh-pill {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  color: #fff; border-radius: 10px; padding: 10px 8px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.veh-pill:hover { background: rgba(255,255,255,0.12); }
+.veh-pill.active { border-color: #f5b82e; background: rgba(245,184,46,0.18); }
+.vp-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+.vp-spd  { font-size: 10px; font-weight: 700; color: #9db2d2; letter-spacing: 0.08em; }
+
+.garage-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.garage-left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#driver-name {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+  color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 800;
+  letter-spacing: 0.1em; width: 150px; outline: none; text-transform: uppercase;
+}
+.seg-toggle { display: flex; background: rgba(255,255,255,0.07); border-radius: 8px; padding: 3px; }
+.seg-btn {
+  background: transparent; border: none; color: rgba(255,255,255,0.72);
+  padding: 7px 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+  border-radius: 6px; cursor: pointer;
+}
+.seg-btn.active { background: #f5b82e; color: #090d16; }
+
+/* === ULTRA-CLEAN FORZA-STYLE GAMEPLAY HUD (ZERO HEAVY BOXES!) === */
+#hud { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
+.hud-tl {
+  position: absolute; top: 22px; left: 26px;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.82);
+}
+#hud-score { font-size: clamp(28px, 3.8vw, 42px); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+#hud-meta {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: rgba(255,255,255,0.82);
+  margin-top: 5px;
+}
+.hud-loop-track {
+  width: 196px; height: 2px; background: rgba(255,255,255,0.22); border-radius: 99px;
+  overflow: hidden; margin-top: 6px;
+}
+#hud-loop-fill {
+  width: 0%; height: 100%; background: #f5b82e; transition: width 0.12s linear;
+}
+#speed-lines {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 58%, rgba(56,214,255,0.18) 88%, rgba(255,255,255,0.24) 100%);
+}
+
+.hud-tr {
+  position: absolute; top: 22px; right: 24px; display: flex; gap: 8px; pointer-events: auto;
+}
+.hud-icon-btn {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(8,12,20,0.42); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.18); color: #fff; font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.hud-icon-btn:hover { background: rgba(255,255,255,0.18); }
+
+.hud-br {
+  position: absolute; bottom: 24px; right: 28px; text-align: right;
+  text-shadow: 0 3px 16px rgba(0,0,0,0.86);
+}
+.speed-row { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; }
+#hud-speed { font-size: clamp(46px, 6vw, 68px); font-weight: 900; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.speed-unit { font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: rgba(255,255,255,0.75); }
+
+.hud-bars { display: flex; flex-direction: column; gap: 6px; width: 164px; margin-top: 10px; margin-left: auto; }
+.bar-wrap { display: flex; align-items: center; gap: 8px; }
+.bar-lbl { font-size: 9px; font-weight: 800; letter-spacing: 0.18em; color: rgba(255,255,255,0.75); width: 42px; text-align: right; }
+.bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.22); border-radius: 99px; overflow: hidden; }
+#bar-integrity { width: 100%; height: 100%; background: #38e890; transition: width 0.12s linear; }
+#bar-nitro     { width: 100%; height: 100%; background: #32b8ff; transition: width 0.08s linear; }
+
+/* Single Clean Transient Alert Slot */
+.hud-alert {
+  position: absolute; top: 26px; left: 50%; transform: translate(-50%, -10px);
+  opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
+  font-size: 13px; font-weight: 900; letter-spacing: 0.16em;
+  padding: 7px 18px; border-radius: 99px;
+  background: rgba(8,12,20,0.62); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.18); white-space: nowrap;
+}
+.hud-alert.show { opacity: 1; transform: translate(-50%, 0); }
+.hud-alert.tone-bonus  { border-color: #38e890; color: #9effcc; }
+.hud-alert.tone-lap    { border-color: #f5b82e; color: #ffe38e; }
+.hud-alert.tone-warn   { border-color: #f5b82e; color: #ffd970; }
+.hud-alert.tone-danger { border-color: #ff3b4e; color: #ff99a4; }
+
+/* Mobile Touch Controls (auto-shown on touch / narrow viewports) */
+#touch-controls {
+  display: none; position: fixed; inset: 0; z-index: 26; pointer-events: none;
+}
+@media (pointer: coarse), (max-width: 900px) {
+  #touch-controls { display: block; }
+  .hud-br { bottom: 112px; }
+  #veh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.touch-pad-l {
+  position: absolute; bottom: 24px; left: 20px; display: flex; gap: 12px; pointer-events: auto;
+}
+.touch-pad-r {
+  position: absolute; bottom: 24px; right: 20px; display: flex; gap: 12px; pointer-events: auto;
+}
+.t-btn {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: rgba(10,16,28,0.48); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255,255,255,0.28); color: #fff;
+  font-size: 18px; font-weight: 900;
+}
+.t-btn.t-nitro { border-color: #32b8ff; color: #8be0ff; font-size: 12px; letter-spacing: 0.1em; }
+.t-btn.t-brake { border-color: #ff4d5e; color: #ff9aa4; font-size: 12px; letter-spacing: 0.1em; }
+.t-btn.pressed { background: rgba(245,184,46,0.38); transform: scale(0.95); }
+
+/* === GAME OVER + VIRAL SHARE SUITE === */
+#screen-gameover {
+  position: fixed; inset: 0; z-index: 45;
+  background: rgba(6,10,18,0.78); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.go-card {
+  width: min(520px, 100%); background: rgba(14,20,34,0.92);
+  border: 1px solid rgba(255,255,255,0.14); border-radius: 18px;
+  padding: 24px; text-align: center; display: flex; flex-direction: column; gap: 14px;
+}
+.go-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.28em; color: #ff596a; }
+#go-score  { font-size: 54px; font-weight: 900; line-height: 1; }
+#go-sub    { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #9db2d2; }
+#go-snap   { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); }
+#go-stats  { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#go-stats div { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 8px 4px; }
+#go-stats span { display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.12em; color: #8da2c2; }
+#go-stats strong { font-size: 14px; font-weight: 900; }
+.go-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Leaderboard Modal */
+#modal-lb {
+  position: fixed; inset: 0; z-index: 50; background: rgba(5,8,15,0.75); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.lb-card {
+  width: min(440px, 100%); background: #101829; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+}
+.lb-row {
+  display: grid; grid-template-columns: 36px 1fr 1.2fr auto; gap: 8px; align-items: center;
+  padding: 9px 10px; background: rgba(255,255,255,0.05); border-radius: 8px; font-size: 12px;
+}
+.lb-rank { font-weight: 900; color: #f5b82e; }
+.lb-name { font-weight: 800; }
+.lb-veh  { color: #9bb0d0; font-size: 11px; }
+.lb-score { font-weight: 900; }
